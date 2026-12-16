@@ -67,21 +67,110 @@
 <body>
 
   <!-- HEADER -->
-  <section id="header">
-      <a href="#"><img src="DR css/logo.jpeg" class="logo" alt="logo"></a>
 
-      <div>
-          <ul id="navbar">
-              <li><a href="index.html" target="_blank">Home</a></li>
-              <li><a href="DR Riyaz.html" target="_blank">Riyaz</a></li>
-              <li><a href="DR courses.html" target="_blank">Courses</a></li>   
-              <li><a class="active" href="DR Products user.html" target="_blank">Thanks</a></li>   
-              <li><a href="Machines.html" target="_blank">            DR Machines</a></li>   
-              <li><a href="about.html" target="_blank">About Us</a></li>
-              <li><a href="Contact Us.html" target="_blank">Contact Us</a></li>
-          </ul>
-      </div>
-  </section>
+ <section id="header">
+
+
+    <style>
+        /* DR Visuals Dropdown */
+
+#navbar .dropdown {
+    position: relative;
+}
+
+#navbar .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background: #222;
+    padding: 8px 0;
+    border-radius: 5px;
+    z-index: 9999;
+}
+
+#navbar .dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+#navbar .dropdown-menu li {
+    width: 100%;
+    list-style: none;
+}
+
+#navbar .dropdown-menu li a {
+    display: block;
+    padding: 12px 18px;
+    color: white;
+    white-space: nowrap;
+}
+
+#navbar .dropdown-menu li a:hover {
+    background: #1741ff;
+    color: white;
+}
+
+/* Mobile dropdown */
+@media (max-width: 850px) {
+    #navbar .dropdown-menu {
+        position: static;
+        width: 100%;
+        background: #333;
+        padding-left: 10px;
+    }
+
+    #navbar .dropdown.active .dropdown-menu {
+        display: block;
+    }
+}
+    </style>
+
+
+        <a href="#"><img src="certificates/logo 2.jpg" class="logo" alt="logo"></a>
+        <div id="mobile">
+  <button id="menu-btn">&#9776;</button>
+  
+</div>
+        <!-- navbar  -->
+        <div>
+             
+            <ul id="navbar">
+    <button id="close-menu" aria-label="Close menu">&times;</button>
+
+    <li><a href="index.html" target="_blank">Home</a></li>
+    <li><a href="DR Riyaz.html" target="_blank">Riyaz</a></li>
+    <!-- <li><a href="DR Products user.html" target="_blank">DR Products</a></li> -->
+    <li><a href="DR courses.html" target="_blank">Courses</a></li>
+    <li><a href="Machines.html" target="_blank">DR Machines</a></li>
+
+    <!-- DR Visuals Dropdown -->
+    <li class="dropdown">
+        <a href="#" target="_blank">DR Visuals ▾</a>
+        <ul class="dropdown-menu">
+            <li><a class="active" href="poster.html" target="_blank">DR Posters</a></li>
+        </ul>
+    </li>
+
+    <li><a href="about.html" target="_blank">About Us</a></li>
+    <li><a href="Contact Us.html" target="_blank">Contact Us</a></li>
+</ul>
+        </div>
+         <script>
+const menuBtn = document.getElementById("menu-btn");
+const navbar = document.getElementById("navbar");
+const closeMenu = document.getElementById("close-menu");
+
+menuBtn.addEventListener("click", () => {
+  navbar.classList.toggle("active");
+});
+
+closeMenu.addEventListener("click", () => {
+  navbar.classList.remove("active");
+});
+</script>
+    </section>
+   
 
   <!-- THANK YOU BOX -->
   <div class="thank-box">
@@ -104,72 +193,78 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ================= PRODUCTS ================= */
 
   const products = {
-    samplepack: {
-      id: "samplepack",
-      title: "DR Complete Sample Pack",
-      img: "./certificates/DR SAMPLE PACK.png",
-      file: "https://drive.google.com/drive/folders/10xEKrju6eJRRdE54rkPanK-puZldSKtd?usp=drive_link"
-    },
+    // samplepack: {
+    //   id: "samplepack",
+    //   title: "DR Complete Sample Pack",
+    //   img: "./certificates/DR SAMPLE PACK.png",
+    //   file: "https://drive.google.com/drive/folders/10xEKrju6eJRRdE54rkPanK-puZldSKtd?usp=drive_link"
+    // },
     soundpack: {
       id: "soundpack",
       title: "DR Sound Pack | Presets",
       img: "./DR css/DR SOUND PACK.png",
-      file: "products/DR sound pack fl presets.zip"
+      file: "https://drive.google.com/file/d/12dPuew_5Ynz9Nz3pmdojcNqpHKR51Zfp/view?usp=drive_link"
     },
     demand: {
       id: "demand",
       title: "DR Beat | Demand |",
       img: "./certificates/DEMAND [DR Beat 1].png",
-      file: "products/DR DEMAND beat.zip"
+      file: "https://drive.google.com/file/d/1KIxpxsuhT3GpggVWvoQuS7UeOUOTPqL0/view?usp=drive_link"
     },
     chordsmidi: {
       id: "chordsmidi",
       title: "DR Chords midi Pack",
       img: "./DR css/Chords midi png.png",
-      file: "products/Chord midi pack.zip"
+      file: "https://drive.google.com/file/d/1_B0Xjns29X69z-pWcCWIvlVyF0v3ASco/view?usp=drive_link"
     },
     Voxchain: {
       id: "Voxchain",
       title: "DR Vocal mix chain | Pro |",
       img: "certificates/VMC.png",
-      file: "products/DR Vocal Mix chain.zip"
+      file: "https://drive.google.com/file/d/1E6Y-1CE7FDj60youlyc9nUsaLfn0yRBv/view?usp=drive_link"
     },
     dholpack: {
       id: "dholpack",
       title: "DR Dholak pack",
       img: "DR css/dhol-pack.png",
-      file: "products/DR Punjabi Dholak pack.zip"
+      file: "https://drive.google.com/file/d/1lYTqqXCew5Oc57rmpq5_YJgkx82zfPV_/view?usp=drive_link"
     },
     fillers: {
       id: "fillers",
       title: "DR Dholak fillers pack",
       img: "DR css/fillers.png",
-      file: "products/DR Dholak fillers pack.zip"
+      file: "https://drive.google.com/file/d/1MqZTLCoDvoKDBeuWOXaEqgIz6cRTIqxI/view?usp=drive_link"
     },
     sarangi: {
       id: "sarangi",
       title: "DR Sarangi pack",
       img: "DR css/sarangi-pack.png",
-      file: "products/DR Sarangi Pack.zip"
+      file: "https://drive.google.com/file/d/1f0Na5VoHMRykSSdARMEnmJSq1lPqmiYp/view?usp=drive_link"
     },
     bmc: {
       id: "bmc",
       title: "DR Bass mix chain",
       img: "DR css/bass-mix.png",
-      file: "products/DR bass Mix chain.zip"
+      file: "https://drive.google.com/file/d/1aII3QltZ6umXIA4Hs481FJppb32A1ajw/view?usp=drive_link"
+    },
+    DNG: {
+      id: "DNG",
+      title: "DR Nylon Guitars",
+      img: "certificates/DNG.png",
+      file: "https://drive.google.com/file/d/1fnJSaRmlzD7JL0an0uOggMereJm8COw-/view?usp=drive_link"
     },
     DMCP: {
       id: "DMCP",
       title: "DR Drums mix chain | Pro |",
       img: "certificates/DMCP.png",
-      file: "products/DR Drums Mix Chain Pro.zip"
+      file: "https://drive.google.com/file/d/1z3HlQ9iNZl3nmrIz6Ii6Bip76333yGOE/view?usp=drive_link"
     },
   };
 
   /* ================= LICENCE KEYS (MANUAL) ================= */
 
   const licenceKeys = {
-    samplepack: "DR-SP-12194-1p",
+    // samplepack: "DR-SP-12194-1p",
     soundpack: "DR-SD-fl25-2p",
     chordsmidi: "DR-CM-26m-3p",
     demand: "DR-DM-0000-0p",
@@ -178,6 +273,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fillers: "DR-fil-FL26-5p",
     sarangi: "DR-sar-FL26-6p",
     bmc: "DR-bmc-FL26-7p",
+    DNG: "DR-DNG-6pro-fav-8p",
     DMCP: "DR-DMCp-FL26.1-RS75"
   };
 

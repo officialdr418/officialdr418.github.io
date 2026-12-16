@@ -6,6 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+ <script async src="https://www.googletagmanager.com/gtag/js?id=G-P8PJZTPSNF"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-P8PJZTPSNF');
+    </script>
 
     
 <title>DR Courses - Music Production & Learning | DR</title>
@@ -47,26 +54,97 @@
     <script src="script.js"></script>
 
     <!-- logo  -->
-    <section id="header">
+   
+
+ <section id="header">
+
+
+    <style>
+        /* DR Visuals Dropdown */
+
+#navbar .dropdown {
+    position: relative;
+}
+
+#navbar .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background: #222;
+    padding: 8px 0;
+    border-radius: 5px;
+    z-index: 9999;
+}
+
+#navbar .dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+#navbar .dropdown-menu li {
+    width: 100%;
+    list-style: none;
+}
+
+#navbar .dropdown-menu li a {
+    display: block;
+    padding: 12px 18px;
+    color: white;
+    white-space: nowrap;
+}
+
+#navbar .dropdown-menu li a:hover {
+    background: #1741ff;
+    color: white;
+}
+
+/* Mobile dropdown */
+@media (max-width: 850px) {
+    #navbar .dropdown-menu {
+        position: static;
+        width: 100%;
+        background: #333;
+        padding-left: 10px;
+    }
+
+    #navbar .dropdown.active .dropdown-menu {
+        display: block;
+    }
+}
+    </style>
+
+
         <a href="#"><img src="certificates/logo 2.jpg" class="logo" alt="logo"></a>
         <div id="mobile">
-      <button id="menu-btn">&#9776;</button>
-    </div>
+  <button id="menu-btn">&#9776;</button>
+  
+</div>
         <!-- navbar  -->
         <div>
-           <ul id="navbar">
-                <button id="close-menu" aria-label="Close menu">&times;</button>
-                <li><a  href="index.html" target="_blank">Home</a></li>
-                <li><a href="DR Riyaz.html" target="_blank">             Riyaz</a></li>
-                <li><a class="active" href="DR courses.html" target="_blank">            Courses</a></li>   
-                <!-- <li><a href="DR Products user.html" target="_blank">            Products</a></li>    -->
-                <li><a href="Machines.html" target="_blank">            DR Machines</a></li>   
-                <li><a href="about.html" target="_blank">              About Us</a></li>
-                <li><a href="Contact Us.html" target="_blank">            Contact Us</a></li>
-            </ul>
+             
+            <ul id="navbar">
+    <button id="close-menu" aria-label="Close menu">&times;</button>
+
+    <li><a href="index.html" target="_blank">Home</a></li>
+    <li><a href="DR Riyaz.html" target="_blank">Riyaz</a></li>
+    <!-- <li><a href="DR Products user.html" target="_blank">DR Products</a></li> -->
+    <li><a href="DR courses.html" target="_blank">Courses</a></li>
+    <li><a href="Machines.html" target="_blank">DR Machines</a></li>
+
+    <!-- DR Visuals Dropdown -->
+    <li class="dropdown">
+        <a href="#" target="_blank">DR Visuals ▾</a>
+        <ul class="dropdown-menu">
+            <li><a class="active" href="poster.html" target="_blank">DR Posters</a></li>
+        </ul>
+    </li>
+
+    <li><a href="about.html" target="_blank">About Us</a></li>
+    <li><a href="Contact Us.html" target="_blank">Contact Us</a></li>
+</ul>
         </div>
-    </section>
-    <script>
+         <script>
 const menuBtn = document.getElementById("menu-btn");
 const navbar = document.getElementById("navbar");
 const closeMenu = document.getElementById("close-menu");
@@ -79,6 +157,8 @@ closeMenu.addEventListener("click", () => {
   navbar.classList.remove("active");
 });
 </script>
+    </section>
+   
 
      <section id="courses">
      <h4>Very Cheap Products</h4>

@@ -1,172 +1,342 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="shortcut icon" href="DR css/logo.jpeg" style="border-radius: 50%;" type="image/x-icon">
-  <title>DR | Payment Gateway |</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      background-color: #fff;
-      margin: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
+<link rel="shortcut icon" href="DR css/logo.jpeg" type="image/x-icon">
 
-    .payment-container {
-      background: #ffffff;
-      padding: 30px;
-      border-radius: 20px;
-      width: 400px;
-      box-shadow: 0 0 30px rgba(0,0,0,0.5);
-      text-align: center;
-      border: 1px solid #333;
-    }
+<title>DR | Razorpay Payment Gateway</title>
 
-    img {
-      width: 100px;
-      border-radius: 10px;
-      margin-bottom: 15px;
-    }
+<style>
+body {
+  font-family: system-ui, sans-serif;
+  background: #fff;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 15px;
+  box-sizing: border-box;
+}
 
-    h2 {
-      font-size: 22px;
-      margin-bottom: 5px;
-    }
+.payment-container {
+  background: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  width: 400px;
+  max-width: 100%;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+  text-align: center;
+  border: 1px solid #333;
+  box-sizing: border-box;
+}
 
-    h3 {
-      color: #004cff;
-      margin: 5px 0 20px;
-    }
+img {
+  width: 100px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
 
-    .pay-btn {
-      margin-top: 15px;
-      padding: 12px;
-      background: #004cff;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-  </style>
+h2 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+h3 {
+  color: #004cff;
+  margin: 5px 0 20px;
+}
+
+.pay-btn {
+  margin-top: 15px;
+  padding: 12px;
+  width: 100%;
+  background: #168b70;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.pay-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.success { color: green; }
+.error { color: red; }
+</style>
 </head>
 
 <body>
 
 <div class="payment-container">
-  <img id="pay-img" src="">
-  <h2 id="pay-title">Loading...</h2>
-  <h3 id="pay-price"></h3>
 
-  <!-- PayPal Button -->
-  <div id="paypal-button-container"></div>
+<img id="pay-img" src="" alt="DR Product">
+
+<h2 id="pay-title">Loading...</h2>
+
+<h3 id="pay-price"></h3>
+
+<p id="inr-price"></p>
+
+<button id="pay-button" class="pay-btn" onclick="startPayment()">
+Pay with Razorpay
+</button>
+
+<div id="message"></div>
+
 </div>
 
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
 <script>
-  // Product data
-  const products = {
-    samplepack: {
-      title: "DR Complete Sample Pack",
-      price: 0.43,
-      img: "certificates/DR SAMPLE PACK.png"
-    },
-    soundpack: {
-      title: "DR Sound Pack | Presets",
-      price: 0.6,
-      img: "DR css/DR SOUND PACK.png"
-    },
-    demand: {
-      title: "DR Beat | Demand |",
-      price: 0,
-      img: "certificates/DEMAND [DR Beat 1].png"
-    },
-    chordsmidi: {
-      title: "DR Chords midi Pack",
-      price: 0.7,
-      img: "DR css/Chords midi png.png"
-    },
-    Voxchain: {
-      title: "DR Vocal mix chain | Pro |",
-      price: 1.08,
-      img: "certificates/VMC.png",
-    },
-    dholpack: {
-      title: "DR Dholak pack",
-      price: 0.7,
-      img: "DR css/dhol-pack.png",
-    },
-    fillers: {
-      title: "DR Dholak fillers pack",
-      price: 1.08,
-      img: "DR css/fillers.png",
-    },
-    sarangi: {
-      title: "DR Sarangi pack",
-      price: 0.7999,
-      img: "DR css/sarangi-pack.png",
-    },
-    bmc: {
-      title: "DR Bass mix chain",
-      price: 0.7,
-      img: "DR css/bass-mix.png",
-    },
-    DMCP: {
-      title: "DR Drums mix chain | Pro |",
-      price: 0.7999,
-      img: "certificates/DMCP.png",
-    }
-  };
 
-  // Get product
-  const params = new URLSearchParams(window.location.search);
-  const productKey = params.get("product");
-  const product = products[productKey];
+// PRODUCT DATABASE
 
-  if (!product) {
-    document.body.innerHTML = "<h2 style='text-align:center;'>Product not found</h2>";
+const products = {
+  // samplepack: {
+  //   title: "DR Complete Sample Pack",
+  //   price: 39,
+  //   img: "certificates/DR SAMPLE PACK.png"
+  // },
+
+  soundpack: {
+    title: "DR Sound Pack | Presets",
+    price: 50,
+    img: "DR css/DR SOUND PACK.png"
+  },
+
+  demand: {
+    title: "DR Beat | Demand |",
+    price: 0,
+    img: "certificates/DEMAND [DR Beat 1].png"
+  },
+
+  chordsmidi: {
+    title: "DR Chords midi Pack",
+    price: 64,
+    img: "DR css/Chords midi png.png"
+  },
+
+  Voxchain: {
+    title: "DR Vocal mix chain | Pro |",
+    price: 99,
+    img: "certificates/VMC.png"
+  },
+
+  dholpack: {
+    title: "DR Dholak pack",
+    price: 50,
+    img: "DR css/dhol-pack.png"
+  },
+
+  fillers: {
+    title: "DR Dholak fillers pack",
+    price: 50,
+    img: "DR css/fillers.png"
+  },
+
+  sarangi: {
+    title: "DR Sarangi pack",
+    price: 75,
+    img: "DR css/sarangi-pack.png"
+  },
+
+  bmc: {
+    title: "DR Bass mix chain",
+    price: 60,
+    img: "DR css/bass-mix.png"
+  },
+
+  DNG: {
+    title: "DR Nylon Guitars",
+    price: 30,
+    img: "DR css/DNG.png"
+  },
+
+  DMCP: {
+    title: "DR Drums mix chain | Pro |",
+    price: 75,
+    img: "certificates/DMCP.png"
+  }
+};
+
+// SETTINGS
+
+const params = new URLSearchParams(location.search);
+const productKey = params.get("product");
+const product = products[productKey];
+
+const button = document.getElementById("pay-button");
+const message = document.getElementById("message");
+
+function showMessage(text, type = "") {
+  message.textContent = text;
+  message.className = type;
+}
+
+// LOAD PRODUCT
+
+if (!product) {
+
+  document.querySelector(".payment-container").innerHTML =
+    "<h2>Product not found</h2>";
+
+} else {
+
+  document.getElementById("pay-title").textContent = product.title;
+
+  document.getElementById("pay-img").src = product.img;
+
+  if (product.price === 0) {
+
+    document.getElementById("pay-price").textContent = "FREE";
+
+    document.getElementById("inr-price").textContent =
+      "No payment required";
+
+    button.style.display = "none";
+
+    showMessage("This product is free.", "success");
+
   } else {
-    document.getElementById("pay-title").textContent = product.title;
-    document.getElementById("pay-price").textContent = "$" + product.price;
-    document.getElementById("pay-img").src = product.img;
+
+    const usd = product.price;
+    const inr = Math.round(usd * USD_TO_INR * 100) / 100;
+
+    document.getElementById("pay-price").textContent =
+      "$" + usd.toFixed(2);
+
+    document.getElementById("inr-price").textContent =
+      "You pay ₹" + inr.toFixed(2);
+
   }
-</script>
+}
 
-<!-- PayPal -->
-<script src="https://www.paypal.com/sdk/js?client-id=Ae44QqBsI8OEkQ-unQvDMoBgf3JUVZsSsbTCIxzkjN-B63tmcn4ql6aEdBr8kZXYPbMUf6UwQnGRG-8k&currency=USD"></script>
+// RAZORPAY CHECKOUT
 
-<script>
-  if (product) {
-    paypal.Buttons({
+function startPayment() {
 
-      createOrder: function (data, actions) {
-        return actions.order.create({
-          purchase_units: [{
-            amount: {
-              // Convert INR to USD approx (₹80 ≈ $1)
-              value: (product.price ).toFixed(2)
-            },
-            description: product.title
-          }]
-        });
-      },
+  if (!product || product.price <= 0) return;
 
-      onApprove: function (data, actions) {
-        return actions.order.capture().then(function () {
-          window.location.href = "thank.html?product=" + productKey;
-        });
-      },
+  button.disabled = true;
+  button.textContent = "Creating payment...";
 
-      onCancel: function () {
-        alert("Payment Cancelled");
-      }
+  showMessage("Please wait...");
 
-    }).render('#paypal-button-container');
-  }
+  google.script.run
+
+    .withSuccessHandler(function(order) {
+
+      const options = {
+
+        key: order.keyId,
+        amount: order.amount,
+        currency: "INR",
+        name: "DR",
+        description: product.title,
+        order_id: order.orderId,
+
+        handler: function(response) {
+
+          showMessage("Verifying payment...");
+
+          google.script.run
+
+            .withSuccessHandler(function(result) {
+
+              if (result.success) {
+
+                showMessage("Payment successful!", "success");
+
+                location.href =
+                  "thank.html?product=" +
+                  encodeURIComponent(productKey);
+
+              }
+
+            })
+
+            .withFailureHandler(function(error) {
+
+              showMessage(
+                error.message || "Verification failed.",
+                "error"
+              );
+
+              button.disabled = false;
+              button.textContent = "Try Again";
+
+            })
+
+            .verifyRazorpayPayment(
+              productKey,
+              response.razorpay_order_id,
+              response.razorpay_payment_id,
+              response.razorpay_signature
+            );
+
+        },
+
+        modal: {
+          ondismiss: function() {
+            button.disabled = false;
+            button.textContent = "Pay with Razorpay";
+            showMessage("Payment cancelled.");
+          }
+        },
+
+        theme: {
+          color: "#168b70"
+        }
+
+      };
+
+      const checkout = new Razorpay(options);
+
+      checkout.on("payment.failed", function(response) {
+
+        showMessage(
+          response.error.description || "Payment failed.",
+          "error"
+        );
+
+        button.disabled = false;
+        button.textContent = "Try Again";
+
+      });
+
+      checkout.open();
+
+      button.textContent = "Payment window opened";
+
+    })
+
+    .withFailureHandler(function(error) {
+
+      showMessage(error.message || "Payment error.", "error");
+
+      button.disabled = false;
+      button.textContent = "Try Again";
+
+    })
+
+    .createRazorpayOrder(productKey);
+
+}
+
 </script>
 
 </body>
